@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  registry:
+    build: ./registry
+    ports:
+      - "8001:8000" # Expose host 8001 -> container 8000
+    networks:
+      - acp-net
+
+  server:
+    build: ./server
+    ports:
+      - "8000:8000"
+    depends_on:
+      - registry
+    networks:
+      - acp-net
+
+  client:
+    build: ./client
+    depends_on:
+      - registry
+      - server
+    networks:
+      - acp-net
+
+networks:
+  acp-net:
